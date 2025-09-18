@@ -1,0 +1,35 @@
+﻿@model List<OrderHistoryViewModel>
+
+<h2>📜 Order History - @Model.First().OrderNumber</h2>
+<h5>Customer: @Model.First().CustomerName</h5>
+<hr />
+
+<ul class="timeline">
+    @foreach (var history in Model)
+    {
+        <li>
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5>
+                        Status:
+                        @if (history.Status == "Accepted")
+                        {
+                            <span class="badge bg-success">@history.Status</span>
+                        }
+                        else if (history.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">@history.Status</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">@history.Status</span>
+                        }
+                    </h5>
+                    <p><b>Items:</b> @history.Items</p>
+                    <p><b>Total:</b> 💰 @history.Total</p>
+                    <p><b>Changed On:</b> @history.CreatedDate.ToString("dd-MMM-yyyy HH:mm:ss")</p>
+                </div>
+            </div>
+        </li>
+    }
+</ul>
